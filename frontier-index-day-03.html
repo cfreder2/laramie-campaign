@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<!--
+  THE FRONTIER INDEX — DAY 3 EDITION (DRAFT, not linked or published)
+  Published the morning after Day 2 (committee night). Greets the players at
+  the start of the Day 3 session. Voice: pious, pro-Ring, pro-progress, with
+  the wrongness leaking through. The boy is framed; the paper does not know it.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Frontier Index — Day 3</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,700;0,900&display=swap');
+  body { margin:0; padding:2rem; background:#2b2620; font-family:'Old Standard TT',serif; }
+  .paper { max-width:1080px; margin:0 auto; background:#e8dcc0;
+    background-image:radial-gradient(ellipse at top left,rgba(120,90,40,.10),transparent 60%),radial-gradient(ellipse at bottom right,rgba(120,90,40,.14),transparent 55%);
+    padding:2.5rem 3rem 3rem; box-shadow:0 0 40px rgba(0,0,0,.6); color:#2a2018; }
+  .topline{display:flex;justify-content:space-between;font-size:.78rem;text-transform:uppercase;letter-spacing:2px;font-weight:700;}
+  .masthead{text-align:center;border-bottom:4px double #2a2018;padding-bottom:.6rem;margin-bottom:.4rem;}
+  .masthead h1{font-family:'UnifrakturCook',serif;font-size:5rem;margin:.2rem 0 0;line-height:.95;}
+  .masthead .motto{font-style:italic;font-size:1rem;letter-spacing:1px;}
+  .dateline{display:flex;justify-content:space-between;border-top:1px solid #2a2018;border-bottom:3px double #2a2018;padding:.3rem 0;font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:1.2rem;}
+  .columns{column-count:3;column-gap:1.8rem;column-rule:1px solid #9a8a68;text-align:justify;font-size:.92rem;line-height:1.5;}
+  h2.head{font-family:'Playfair Display',serif;font-weight:900;text-align:center;font-size:1.5rem;line-height:1.1;margin:0 0 .1rem;text-transform:uppercase;break-after:avoid;}
+  h2.lead{font-size:2rem;}
+  h3.subhead{text-align:center;font-style:italic;font-weight:400;font-size:.95rem;margin:0 0 .5rem;border-bottom:1px solid #9a8a68;padding-bottom:.4rem;}
+  .kicker{text-align:center;text-transform:uppercase;letter-spacing:3px;font-size:.7rem;font-weight:700;margin-top:1rem;}
+  .article{margin-bottom:1.1rem;break-inside:avoid-column;}
+  .article p{margin:0 0 .6rem;}
+  .article p:first-of-type::first-letter{font-family:'Playfair Display',serif;font-size:3rem;float:left;line-height:.7;padding:.1rem .35rem 0 0;font-weight:900;}
+  .lead-wrap{column-span:all;border-bottom:2px solid #2a2018;margin-bottom:1rem;padding-bottom:.8rem;}
+  .byline{font-style:italic;text-align:center;font-size:.82rem;margin-bottom:.5rem;}
+  .rule-orn{text-align:center;font-size:1.1rem;margin:.6rem 0;letter-spacing:4px;}
+  .box{border:3px double #2a2018;padding:.8rem 1rem;margin:.4rem 0 1.1rem;break-inside:avoid;background:rgba(160,130,70,.08);}
+  .box h4{font-family:'Playfair Display',serif;font-weight:900;text-transform:uppercase;letter-spacing:1px;margin:.1rem 0 .5rem;text-align:center;font-size:1.05rem;}
+  .notice{border-top:1px solid #2a2018;border-bottom:1px solid #2a2018;padding:.5rem 0;margin:.6rem 0;font-size:.85rem;break-inside:avoid;}
+  .notice b{text-transform:uppercase;letter-spacing:1px;}
+  .obit{font-size:.85rem;} .obit b{font-variant:small-caps;letter-spacing:.5px;}
+  .rumor{font-size:.85rem;font-style:italic;margin:.3rem 0;}
+  .reward{text-align:center;}
+  .reward .amt{font-family:'Playfair Display',serif;font-weight:900;font-size:1.7rem;letter-spacing:1px;}
+  .footnote{text-align:center;font-style:italic;font-size:.82rem;margin-top:1.5rem;border-top:1px solid #9a8a68;padding-top:.8rem;column-span:all;}
+
+  /* ---------- RESPONSIVE / MOBILE ---------- */
+  /* Fluid masthead so the title never overflows narrow screens */
+  .masthead h1 { font-size: clamp(2.4rem, 12vw, 5.2rem); }
+
+  @media (max-width: 860px) {
+    body { padding: 1rem 0.5rem; }
+    .paper { padding: 1.4rem 1.2rem 2rem; }
+    .columns { column-count: 2; column-gap: 1.2rem; }
+    .topline, .dateline { flex-wrap: wrap; gap: 0.2rem 1rem; justify-content: center; text-align: center; }
+  }
+
+  @media (max-width: 560px) {
+    body { padding: 0.5rem 0.3rem; }
+    .paper { padding: 1rem 0.9rem 1.6rem; }
+    /* single column reads properly on a phone */
+    .columns { column-count: 1; }
+    .lead-wrap { margin-bottom: 0.8rem; }
+    h2.head { font-size: 1.3rem; }
+    h2.lead { font-size: 1.6rem; }
+    .masthead .motto { font-size: 0.85rem; }
+    .topline { font-size: 0.65rem; letter-spacing: 1px; }
+    .dateline { font-size: 0.72rem; }
+    .article p:first-of-type::first-letter { font-size: 2.4rem; }
+  }
+
+  /* the front-page engraving */
+  .engraving { margin: .6rem 0 .8rem; text-align: center; }
+  .engraving img { width: 100%; height: auto; display: block; mix-blend-mode: multiply; }
+  .engraving figcaption { font-size: .72rem; letter-spacing: .03em; line-height: 1.3; margin-top: .3rem; }
+</style>
+</head>
+<body>
+<div class="paper">
+
+  <div class="topline">
+    <span>Published Daily</span>
+    <span>Wyoming Territory</span>
+    <span>Price Two Cents</span>
+  </div>
+
+  <div class="masthead">
+    <h1>The Frontier Index</h1>
+    <div class="motto">— Truth, Progress, and the Iron Promise —</div>
+  </div>
+
+  <div class="dateline">
+    <span>Vol. I &nbsp;·&nbsp; No. IX</span>
+    <span>Laramie City, W.T. &nbsp;—&nbsp; The Third Day · Spring, A.D. 1868</span>
+    <span>Seven Days to the Train</span>
+  </div>
+
+  <!-- ===== LEAD: the murder solved ===== -->
+  <div class="lead-wrap">
+    <h2 class="head lead">THE WIDOW BOOTHE’S KILLER TAKEN AT MIDNIGHT UPON HER VERY GRAVE</h2>
+    <h3 class="subhead">A Young Arapaho Seized Upon the Wide Grave, the Dead Woman’s Watch at His Side — Her Remains Recovered — Mr. Holt’s Party Delivers the Accused to Justice — Trial to Open This Morning</h3>
+
+    <figure class="engraving">
+      <img src="frontier-index-day-03-wide-grave.jpg" alt="Amos Holt holds the bound prisoner by lantern light beside a fresh grave at midnight">
+      <figcaption>THE WIDE GRAVE, AT MIDNIGHT. — MR. AMOS HOLT SECURES THE ACCUSED BESIDE THE WIDOW’S RESTING PLACE. — Drawn for the <i>Index</i>.</figcaption>
+    </figure>
+
+    <div class="article">
+      <p>It is the proud duty of this paper to set down what every decent soul in Laramie City has prayed to read. <b>The murder of Mrs. Clara Boothe is solved.</b> The evidence is secured, and her killer lies this morning in the keeping of the faithful.</p>
+      <p>At midnight last, upon the counsel of <b>Father Dominic</b> of the Mission of Saint Paylor, a party under <b>Mr. Amos Holt</b> rode out with lanterns to the Wide Grave, east of town, and there came upon a young Arapaho asleep beside a fresh-turned mound of earth. Beside the sleeper lay <b>a lady’s pocket watch, engraved C.B.</b>, known at once to all who ever sat beside Mrs. Boothe at the Mission. No honest hand could have come by it. Mr. Holt’s men put spade to the mound, and beneath it lay <b>the mortal remains of Mrs. Boothe</b>, much disturbed by the wild beasts of that place. The prisoner offered no resistance and has given no account of himself.</p>
+      <p>"A hale woman does not die of nothing," said Father Dominic, who was seen to smile as he said it. "I have told the Marshal so from the first. I asked only that the Lord's light fall where it would, and it has fallen upon a watch."</p>
+      <p><b>The trial of the accused opens this morning at Keystone Hall</b>, Judge Ace Moyer presiding. Father Dominic shall lay the evidence before the bench, and Mr. James Two Rivers has been engaged to interpret. Her remains rest this morning in the keeping of the Mission, and the Marshal’s reward of <b>Fifteen Dollars ($15)</b> for their recovery falls to Mr. Holt. Let the Commissioner, when he comes, find a city where a widow's blood is answered in a single week.</p>
+    </div>
+  </div>
+
+  <div class="columns">
+
+    <!-- ===== SECONDARY 1: cleaning up the town ===== -->
+    <div class="article">
+      <h2 class="head">The Work of Cleaning Up the Town Goes On</h2>
+      <h3 class="subhead">Marshal Moyer Warns the Lawless: "We Are Not Done"</h3>
+      <p>The arrest of the Boothe murderer is no end of the matter, says Marshal <b>Con Moyer</b>, but the beginning of it. "I told this town we would clean it up before the Commissioner comes," said the Marshal, "and I meant every street of it. We are not done."</p>
+      <p>With seven days remaining, this paper can only agree. A city is known by what it will not tolerate. Those who have made a living from the disorder of these parts would do well to find some other trade, or some other town.</p>
+    </div>
+
+    <div class="rule-orn">❖ ❖ ❖</div>
+
+    <!-- ===== SECONDARY 2: the Bucket fight ===== -->
+    <div class="article">
+      <h2 class="head">Good Old-Fashioned Diplomacy at the Bucket of Blood</h2>
+      <p>Certain differences of opinion arose last evening at the Bucket of Blood, and they were settled in the manner long preferred on Front Street. This paper is pleased to call it <b>good old-fashioned diplomacy in action</b>. All parties are understood to have made their positions plain, several of them more than once.</p>
+      <p>The Marshal's office reports that the peace has been restored and that the town's business goes forward. The house asks that gentlemen who broke its furniture settle up by the week's end.</p>
+    </div>
+
+    <!-- ===== CIVIC NOTICE: the committees ===== -->
+    <div class="box">
+      <h4>The Committees Are Formed</h4>
+      <p style="font-size:.85rem;text-align:center;">The <b>planning committees for the Grand Opening of the Booth Round-House</b> were duly formed last evening, and stand ready to take up the decorations, the music, the food and drink, and every festivity of that happy day. This paper thanks all who lent a hand.</p>
+    </div>
+
+    <!-- ===== BEARS ===== -->
+    <div class="article">
+      <h2 class="head">The Bears Remain Bold Upon the Medicine Bow</h2>
+      <p>The trouble with the grizzled bears has not abated. Men on the north slope report sign about their camps, and hunting parties continue to go up from the diggings. Those who work the claims are reminded of the hard end of Messrs. Avery and Pferd, and of the lesson it holds for any man who would sleep beside his bacon.</p>
+    </div>
+
+    <!-- ===== REWARD POSTER ===== -->
+    <div class="box reward">
+      <h4>Reward — The Medicine Bow Bears</h4>
+      <p style="font-size:.85rem;">The Territory's offer stands. It will pay</p>
+      <div class="amt">$10 — One Eagle —</div>
+      <p style="font-size:.85rem;">for every bear pelt brought in. Keep NO food nor offal within your camps.</p>
+    </div>
+
+    <!-- ===== OFFICIAL NOTICE ===== -->
+    <div class="notice">
+      <b>Notice of Title Review.</b> The Court of Title sits in <b>two days' time</b> at Keystone Hall. All claimants shall present recorded and properly attested title before the bench. Claims unrepresented, or supported by paper the court deems irregular, may be held in abeyance or adjudged abandoned, and the ground returned to the public register. Per order of the Court, A. Moyer presiding.
+    </div>
+
+    <!-- ===== WHAT THE TOWN IS SAYING ===== -->
+    <div class="box">
+      <h4>The Madam's Bucket o' Rumors</h4>
+      <div class="rumor">— "A boy fast asleep beside the watch he killed for. Isn't that a strange way for a murderer to rest?"</div>
+      <div class="rumor">— "A boy on foot, out at the Wide Grave? Nobody walks a widow that far. Somebody drove her out there first."</div>
+      <div class="rumor">— "They say there's been smoke on the eastern ridges since the boy was taken, and nobody has seen who lit it."</div>
+    </div>
+
+  </div>
+
+  <div class="footnote">
+    The Frontier Index is published each morning upon Front Street. The opinions herein bind neither the Union Pacific Railroad nor the Territory of Wyoming.
+  </div>
+
+</div>
+
+
+</body>
+</html>
